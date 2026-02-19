@@ -168,7 +168,7 @@ export default async function Home({
             borderRadius: "18px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+          <div className="header-logo">
             <div
               style={{
                 width: "44px",
@@ -179,6 +179,7 @@ export default async function Home({
                 alignItems: "center",
                 justifyContent: "center",
                 boxShadow: "0 6px 20px rgba(99,102,241,0.35)",
+                flexShrink: 0,
               }}
             >
               <svg
@@ -196,6 +197,7 @@ export default async function Home({
             </div>
             <div>
               <h1
+                className="header-brand-title"
                 style={{
                   fontSize: "20px",
                   fontWeight: 800,
@@ -204,7 +206,7 @@ export default async function Home({
               >
                 <span className="gradient-text">Bookmark Vault</span>
               </h1>
-              <p style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "1px" }}>
+              <p className="header-subtitle" style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "1px" }}>
                 Your personal collection
               </p>
             </div>

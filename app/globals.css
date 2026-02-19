@@ -403,6 +403,48 @@ body::before {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  flex-wrap: nowrap;
+}
+
+/* Logo part stays together */
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* Auth section in header */
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+/* User pill containing avatar + email */
+.auth-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 50px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Email text inside pill */
+.auth-email-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
 }
 
 .list-header-row {
@@ -440,11 +482,54 @@ body::before {
     grid-template-columns: 1fr;
   }
 
-  /* Header: stack logo + auth button */
+  /* Header stays as a row but allows tight wrapping — NO stacking */
   .header-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    padding: 12px 14px !important;
+    gap: 8px;
+  }
+
+  /* Logo text: hide subtitle on very small screens */
+  .header-subtitle {
+    display: none;
+  }
+
+  /* Shrink the brand title a bit */
+  .header-brand-title {
+    font-size: 16px !important;
+  }
+
+  /* Auth area: shrink, clip overflow */
+  .header-auth {
+    gap: 6px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  /* User pill: shrink on mobile, email is truncated */
+  .auth-user-pill {
+    padding: 5px 10px 5px 5px;
+    gap: 6px;
+  }
+
+  /* Email: clamp to small width on phones */
+  .auth-email-text {
+    max-width: 100px;
+    font-size: 12px;
+  }
+
+  /* Hide email text on very tiny screens ≤ 380px */
+  @media (max-width: 380px) {
+    .auth-email-text {
+      display: none;
+    }
+  }
+
+  /* Sign-out button: icon only on very small screens */
+  .btn-signout-text {
+    display: none;
   }
 
   /* List header: stack title + search */
@@ -480,11 +565,6 @@ body::before {
     justify-content: flex-end;
     padding-top: 4px;
     border-top: 1px solid var(--border-color);
-  }
-
-  /* Auth button pill: hide email on tiny screens */
-  .auth-email-text {
-    display: none;
   }
 
   /* OTP boxes: smaller on mobile */

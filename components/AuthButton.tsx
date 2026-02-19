@@ -59,22 +59,22 @@ export default function AuthButton() {
   /* ── Signed In ── */
   if (user) {
     return (
-      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "6px 14px 6px 6px", background: "rgba(99,102,241,0.1)", border: "1px solid rgba(99,102,241,0.2)", borderRadius: "50px" }}>
+      <div className="header-auth">
+        <div className="auth-user-pill">
           <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "linear-gradient(135deg, #6366f1, #8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "13px", color: "white", flexShrink: 0 }}>
             {user.email?.[0]?.toUpperCase() ?? "U"}
           </div>
-          <span style={{ fontSize: "13px", color: "var(--text-secondary)", maxWidth: "180px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <span className="auth-email-text">
             {user.email}
           </span>
         </div>
-        <button onClick={handleSignOut} disabled={signingOut} className="btn-danger" style={{ flexShrink: 0 }}>
+        <button onClick={handleSignOut} disabled={signingOut} className="btn-danger" style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
           {signingOut ? <div className="spinner" style={{ width: "14px", height: "14px" }} /> : (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
             </svg>
           )}
-          {signingOut ? "Signing out…" : "Sign Out"}
+          <span className="btn-signout-text">{signingOut ? "Signing out…" : "Sign Out"}</span>
         </button>
       </div>
     );
