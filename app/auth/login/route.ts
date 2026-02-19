@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   const redirectTo = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/auth/callback?next=${encodeURIComponent(next)}`;
 
   // Store cookies that Supabase sets (for code_verifier) so we can add them to redirect
-  const cookiesToSet: Array<{ name: string; value: string; options?: object }> = [];
+  const cookiesToSet: Array<{ name: string; value: string; options?: CookieOptions }> = [];
 
   const supabaseKey =
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(cookiesToAdd) {
+        setAll(cookiesToAdd: { name: string; value: string; options?: CookieOptions }[]) {
           try {
             cookiesToAdd.forEach(({ name, value, options }) => {
               cookieStore.set(name, value, options);
