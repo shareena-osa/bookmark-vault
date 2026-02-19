@@ -145,10 +145,10 @@ export default async function Home({
 
   return (
     <main
+      className="page-padding"
       style={{
         minHeight: "100vh",
         position: "relative",
-        padding: "32px 24px",
       }}
     >
       <div
@@ -161,13 +161,10 @@ export default async function Home({
       >
         {/* Header */}
         <header
-          className="glass-card animate-fade-in-up"
+          className="glass-card animate-fade-in-up header-row"
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "20px 28px",
-            marginBottom: "28px",
+            padding: "16px 20px",
+            marginBottom: "20px",
             borderRadius: "18px",
           }}
         >

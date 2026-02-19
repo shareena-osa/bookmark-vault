@@ -175,7 +175,7 @@ export default function BookmarkManager({ user }: BookmarkManagerProps) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
       {/* Add Bookmark Form */}
-      <div className="glass-card animate-fade-in-up" style={{ padding: "28px 32px" }}>
+      <div className="glass-card animate-fade-in-up card-padding">
         {/* Section header */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>
           <div
@@ -203,7 +203,7 @@ export default function BookmarkManager({ user }: BookmarkManagerProps) {
         </div>
 
         <form onSubmit={handleAddBookmark} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div className="form-grid">
             <div>
               <label htmlFor="title" className="form-label">Title</label>
               <input
@@ -233,7 +233,7 @@ export default function BookmarkManager({ user }: BookmarkManagerProps) {
           <button
             type="submit"
             disabled={adding || !title.trim() || !url.trim()}
-            className="btn-primary"
+            className="btn-primary btn-primary-full"
             style={{ alignSelf: "flex-end", minWidth: "160px" }}
           >
             {adding ? (
@@ -255,20 +255,11 @@ export default function BookmarkManager({ user }: BookmarkManagerProps) {
 
       {/* Bookmarks List */}
       <div
-        className="glass-card animate-fade-in-up"
-        style={{ padding: "28px 32px", animationDelay: "80ms" }}
+        className="glass-card animate-fade-in-up card-padding"
+        style={{ animationDelay: "80ms" }}
       >
         {/* List header */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "20px",
-            flexWrap: "wrap",
-            gap: "12px",
-          }}
-        >
+        <div className="list-header-row">
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <h2 style={{ fontSize: "17px", fontWeight: 700 }}>
               Your Collection
